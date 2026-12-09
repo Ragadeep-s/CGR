@@ -10,7 +10,7 @@
 
   <meta
     name="description"
-    content="Explore CGR aluminium stage configurations, purchase amounts, rental options and product specifications."
+    content="CGR aluminium stage: modular 4 ft × 4 ft aluminium stage platforms with adjustable height. Available for sale and rental. Contact CGR to purchase."
   >
 
   <meta name="theme-color" content="#f7f8fa">
@@ -22,11 +22,145 @@
 
   <link rel="stylesheet" href="../css/style.css">
 
+  <style>
+    .product-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin: 0 0 2rem;
+      padding: 0;
+      list-style: none;
+    }
+
+    .product-gallery li {
+      margin: 0;
+    }
+
+    .product-gallery img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid rgba(127, 127, 127, 0.3);
+      border-radius: 0.75rem;
+    }
+
+    .spec-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .spec-highlight {
+      padding: 1.25rem;
+      border: 1px solid rgba(127, 127, 127, 0.3);
+      border-left: 4px solid #c24d17;
+      border-radius: 0.75rem;
+      background: rgba(127, 127, 127, 0.06);
+    }
+
+    .spec-highlight-label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      opacity: 0.75;
+    }
+
+    .spec-highlight-value {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .spec-highlight-note {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.875rem;
+      opacity: 0.8;
+    }
+
+    .spec-panels {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .spec-panel {
+      border: 1px solid rgba(127, 127, 127, 0.3);
+      border-radius: 0.75rem;
+      background: rgba(127, 127, 127, 0.04);
+      overflow: hidden;
+    }
+
+    .spec-panel summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .spec-panel summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .spec-panel summary::after {
+      content: "+";
+      flex-shrink: 0;
+      font-size: 1.4rem;
+      line-height: 1;
+    }
+
+    .spec-panel[open] summary::after {
+      content: "–";
+    }
+
+    .spec-panel summary:focus-visible {
+      outline: 3px solid #1a73e8;
+      outline-offset: -3px;
+    }
+
+    .spec-table {
+      margin: 0;
+      padding: 0 1.25rem 0.5rem;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: minmax(150px, 0.35fr) 1fr;
+      gap: 0.5rem 1.5rem;
+      padding: 0.85rem 0;
+      border-top: 1px solid rgba(127, 127, 127, 0.25);
+    }
+
+    .spec-row dt {
+      font-weight: 700;
+    }
+
+    .spec-row dd {
+      margin: 0;
+    }
+
+    @media (max-width: 640px) {
+      .spec-row {
+        grid-template-columns: 1fr;
+        gap: 0.25rem;
+      }
+    }
+  </style>
+
   <!-- Keep this loading order. -->
   <script src="../js/products.js" defer></script>
   <script src="../js/store.js" defer></script>
   <script src="../js/main.js" defer></script>
-  <script src="../js/basket-button.js?v=1" defer></script>
 </head>
 
 <body>
@@ -75,10 +209,6 @@
             <a href="ringlock-scaffolding.html">
               Ringlock Scaffolding
             </a>
-<!--
-            <a href="custom-products.html">
-              Custom Products
-            </a> -->
           </div>
         </details>
 
@@ -99,16 +229,6 @@
           <span data-theme-label>Dark</span>
         </button>
 
-        <a class="basket-link" href="basket.html">
-          <span>Basket</span>
-
-          <span
-            class="basket-count"
-            data-basket-count
-            aria-label="Products in basket"
-          >0</span>
-        </a>
-
         <a
           class="button button-primary header-quote"
           href="#quote"
@@ -121,15 +241,6 @@
   </header>
 
   <main id="main-content">
-
-    <!-- Preview notice -->
-    <div class="demo-banner" role="note">
-      <div class="container">
-        Preview catalogue: prices, generated variants, specifications,
-        and rental terms are demonstration information,
-        not valid quotations.
-      </div>
-    </div>
 
     <!-- Introduction -->
     <section class="page-intro" aria-labelledby="page-title">
@@ -145,71 +256,451 @@
               <a href="../index.html#products">Products</a>
             </li>
 
-            <li aria-current="page" data-product-breadcrumb>
-              Aluminium Stage
-            </li>
+            <li aria-current="page">Aluminium Stage</li>
           </ol>
         </nav>
 
-        <p class="eyebrow">Purchase & Rental</p>
+        <p class="eyebrow">Sales & Rental</p>
 
-        <h1 id="page-title" data-product-title>
-          Aluminium Stage
-        </h1>
+        <h1 id="page-title">Aluminium Stage</h1>
 
         <p>
-          Explore stage configurations, select a variant,
-          and compare its purchase amount or rental rate.
-          Choose your required quantity and, for rental,
-          enter the duration before adding it to your basket.
+          Portable, modular aluminium stage platforms with
+          adjustable height, available for sale and rental.
+          Call or email CGR to discuss your requirement and
+          arrange a purchase or rental.
         </p>
+
+        <a class="button button-primary" href="#quote">
+          Contact CGR to Purchase or Rent
+        </a>
 
       </div>
     </section>
 
-    <!--
-      main.js renders the product interface here.
-
-      Product data comes from:
-      js/products.js → main-aluminium-stage
-
-      Includes:
-      - Image gallery
-      - Product description
-      - Variant selection
-      - Purchase and rental options
-      - Quantity and rental duration
-      - Demo pricing and selection subtotal
-      - Add to Basket
-      - Product and variant specifications
-
-      basket-button.js manages the View Basket link.
-    -->
+    <!-- Product images and overview -->
     <section
       class="section"
-      aria-label="Stage product selection and specifications"
+      aria-labelledby="overview-title"
     >
       <div class="container">
 
-        <noscript>
-          <div class="notice">
-            JavaScript is required to display product images,
-            variants, purchase amounts, rental details,
-            and basket controls. Please enable JavaScript
-            and reload this page, or contact CGR below.
-          </div>
-        </noscript>
+        <ul class="product-gallery" aria-label="Aluminium stage images">
+          <li>
+            <img
+              src="../images/aluminium-stage/1.jpg"
+              alt="Aluminium stage platform, image 1"
+              loading="lazy"
+            >
+          </li>
 
-        <div
-          id="product-detail"
-          data-product-id="main-aluminium-stage"
-        >
-          <p class="notice">
-            Loading product images, variants, purchase amounts,
-            and rental details. If this message remains visible,
-            the product scripts have not finished loading successfully.
-            You can still contact CGR below.
+          <li>
+            <img
+              src="../images/aluminium-stage/2.jpg"
+              alt="Aluminium stage platform, image 2"
+              loading="lazy"
+            >
+          </li>
+
+          <li>
+            <img
+              src="../images/aluminium-stage/3.jpg"
+              alt="Aluminium stage platform, image 3"
+              loading="lazy"
+            >
+          </li>
+
+          <li>
+            <img
+              src="../images/aluminium-stage/4.jpg"
+              alt="Aluminium stage platform, image 4"
+              loading="lazy"
+            >
+          </li>
+
+          <li>
+            <img
+              src="../images/aluminium-stage/5.jpg"
+              alt="Aluminium stage platform, image 5"
+              loading="lazy"
+            >
+          </li>
+        </ul>
+
+        <div class="about-grid">
+
+          <div>
+            <p class="eyebrow">Product Overview</p>
+
+            <h2 id="overview-title">
+              4' × 4' portable aluminium stage platform.
+            </h2>
+          </div>
+
+          <div class="prose">
+            <p>
+              An aluminium stage is a modular platform and structural
+              system made primarily from high-strength aluminium alloy
+              (commonly 6082-T6), designed for rapid assembly,
+              corrosion resistance, and high load-bearing capacity.
+              Portable aluminium stages are built using interlocking
+              decks, adjustable risers (legs), and truss frames to
+              suit different venues and event types.
+            </p>
+
+            <p>
+              <strong>Product:</strong> 4' × 4' portable stage
+              platform, adjustable height, aluminium folding stage.
+            </p>
+
+            <p>
+              <strong>Purchase:</strong> ₹1,550 per sq ft
+              (+ GST and delivery charges).
+            </p>
+
+            <p>
+              <strong>Rental:</strong> ₹30 per sq ft per day for the
+              platform, or ₹40 per sq ft per day for platform and
+              truss.
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Specifications -->
+    <section
+      class="section section-muted"
+      aria-labelledby="specifications-title"
+    >
+      <div class="container">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Specifications</p>
+
+            <h2 id="specifications-title">
+              Stage features and components.
+            </h2>
+          </div>
+
+          <p>
+            Key figures first, then the full details by category.
           </p>
+        </div>
+
+        <!-- At a glance -->
+        <div class="spec-highlights">
+
+          <div class="spec-highlight">
+            <span class="spec-highlight-label">Purchase</span>
+            <span class="spec-highlight-value">
+              ₹1,550 per sq ft
+            </span>
+            <span class="spec-highlight-note">
+              + GST and delivery charges
+            </span>
+          </div>
+
+          <div class="spec-highlight">
+            <span class="spec-highlight-label">Rental: Platform</span>
+            <span class="spec-highlight-value">
+              ₹30 per sq ft per day
+            </span>
+            <span class="spec-highlight-note">Platform only</span>
+          </div>
+
+          <div class="spec-highlight">
+            <span class="spec-highlight-label">
+              Rental: Platform & Truss
+            </span>
+            <span class="spec-highlight-value">
+              ₹40 per sq ft per day
+            </span>
+            <span class="spec-highlight-note">Platform and truss</span>
+          </div>
+
+          <div class="spec-highlight">
+            <span class="spec-highlight-label">Alloy</span>
+            <span class="spec-highlight-value">6082-T6 / 6061-T6</span>
+            <span class="spec-highlight-note">
+              Structural aluminium
+            </span>
+          </div>
+
+          <div class="spec-highlight">
+            <span class="spec-highlight-label">Standard Deck</span>
+            <span class="spec-highlight-value">
+              4 ft × 4 ft (1,220 mm)
+            </span>
+            <span class="spec-highlight-note">18 mm deck thickness</span>
+          </div>
+
+          <div class="spec-highlight">
+            <span class="spec-highlight-label">Load Capacity</span>
+            <span class="spec-highlight-value">
+              550 – 1,000 kg/m²
+            </span>
+            <span class="spec-highlight-note">Distributed load</span>
+          </div>
+
+        </div>
+
+        <!-- Detailed specifications -->
+        <div class="spec-panels">
+
+          <details class="spec-panel" open>
+            <summary>Frame & Alloy Specifications</summary>
+
+            <dl class="spec-table">
+              <div class="spec-row">
+                <dt>Alloy grade</dt>
+                <dd>
+                  6082-T6 or 6061-T6 structural aluminium, with a high
+                  strength-to-weight ratio and corrosion resistance.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Tube dimensions</dt>
+                <dd>
+                  Main frame and chord tubes commonly measure 50 mm
+                  outer diameter with a 3 mm wall thickness.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Alloy and weight</dt>
+                <dd>
+                  Typically welded from 6082-T6 structural aluminium.
+                  It weighs roughly one-third as much as steel and
+                  forms a natural protective oxide layer against
+                  corrosion.
+                </dd>
+              </div>
+            </dl>
+          </details>
+
+          <details class="spec-panel">
+            <summary>Decking & Dimensions</summary>
+
+            <dl class="spec-table">
+              <div class="spec-row">
+                <dt>Platform sizes</dt>
+                <dd>
+                  Standard modular panels are commonly 4 ft × 4 ft
+                  (1,220 mm × 1,220 mm), a standard square module for
+                  flexible layouts and easy transport.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Deck thickness</dt>
+                <dd>Typically 18 mm.</dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Deck surface</dt>
+                <dd>
+                  Anti-slip, weather- or water-resistant phenolic,
+                  birch, or bamboo plywood, fire-retardant boards, or
+                  acrylic and glass inserts, depending on venue needs.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Deck panel materials</dt>
+                <dd>
+                  Waterproof or anti-slip plywood, bamboo plywood,
+                  fire-retardant boards, acrylic, or tempered glass.
+                </dd>
+              </div>
+            </dl>
+          </details>
+
+          <details class="spec-panel">
+            <summary>Height, Load & Safety</summary>
+
+            <dl class="spec-table">
+              <div class="spec-row">
+                <dt>Adjustable height</dt>
+                <dd>
+                  Telescopic or interchangeable legs with levelling
+                  feet typically span 0.2–0.4 m, 0.4–0.6 m,
+                  0.6–1.0 m, 0.8–1.2 m, or 1.0–2.0 m.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Load capacity</dt>
+                <dd>
+                  Often rated around 550 kg/m² to 1,000 kg/m²
+                  (distributed load), subject to span, leg spacing,
+                  and manufacturer engineering limits.
+                </dd>
+              </div>
+            </dl>
+          </details>
+
+          <details class="spec-panel">
+            <summary>Stage Platform & Support Components</summary>
+
+            <dl class="spec-table">
+              <div class="spec-row">
+                <dt>Stage decks (platforms)</dt>
+                <dd>
+                  Modular panels, commonly 1.22 m × 1.22 m, with a
+                  non-slip or fire-resistant top surface framed in
+                  aluminium.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Adjustable legs and base jacks</dt>
+                <dd>
+                  Vertical columns, telescopic tubes, and screw or
+                  threaded base plates that set and level stage height,
+                  often adjustable across ranges such as 0.6 m to 1 m
+                  or more.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Adjustable legs and foot cups</dt>
+                <dd>
+                  Telescoping leg tubes, inner sleeves, and levelling
+                  foot cups that compensate for uneven ground. Typical
+                  height ranges include 0.2–0.4 m, 0.4–0.6 m,
+                  0.6–1.0 m, 0.8–1.2 m, and 1.0–1.5 m.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Horizontal top and bottom braces</dt>
+                <dd>
+                  Cross-members and support bars that lock adjacent
+                  sections together and prevent swaying.
+                </dd>
+              </div>
+            </dl>
+          </details>
+
+          <details class="spec-panel">
+            <summary>Safety & Access Parts</summary>
+
+            <dl class="spec-table">
+              <div class="spec-row">
+                <dt>Stage stairs / steps</dt>
+                <dd>
+                  Modular steps with handrails that attach to the
+                  platform edge for safe entry and exit.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Guardrails</dt>
+                <dd>
+                  Perimeter railings fitted to raised edges and
+                  rear or side drop-offs for crowd or performer
+                  safety.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Skirting (optional)</dt>
+                <dd>
+                  Fabric or panel trim attached around the base to
+                  hide legs and under-stage cabling.
+                </dd>
+              </div>
+            </dl>
+          </details>
+
+          <details class="spec-panel">
+            <summary>Stage Formats & Setups</summary>
+
+            <dl class="spec-table">
+              <div class="spec-row">
+                <dt>Common formats</dt>
+                <dd>
+                  Modular decks (commonly 4 × 4 ft), adjustable-height
+                  platforms, round or DJ platforms, and scaffolding
+                  stage towers with optional stairs, guardrails, or
+                  roof trusses.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Standard square</dt>
+                <dd>
+                  The most common setup for concerts, speeches, and
+                  performances, using standard or 2 m × 2 m modular
+                  decks.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Multi-tiered / riser setups</dt>
+                <dd>
+                  Uses adjustable telescoping legs, typically from
+                  0.2 m to 1.5 m in height, to create elevated
+                  platforms for drum kits, choirs, or tiered seating.
+                </dd>
+              </div>
+            </dl>
+          </details>
+
+          <details class="spec-panel">
+            <summary>Structural Engineering & Standards</summary>
+
+            <dl class="spec-table">
+              <div class="spec-row">
+                <dt>Truss geometry</dt>
+                <dd>
+                  Professional stage trusses use triangulated lattices
+                  (chords, braces, and diagonals) to distribute
+                  localised point and distributed loads across long
+                  spans without buckling.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Standards and load ratings</dt>
+                <dd>
+                  Systems are engineered to standards such as
+                  Eurocode, EN 1090, or EN 1999 (and TÜV
+                  certifications where applicable). Permissible loads
+                  depend on span length, leg spacing, and bracing.
+                </dd>
+              </div>
+            </dl>
+          </details>
+
+          <details class="spec-panel">
+            <summary>Availability & Supply</summary>
+
+            <dl class="spec-table">
+              <div class="spec-row">
+                <dt>Availability</dt>
+                <dd>
+                  Available for sale and rental, with GST and
+                  delivery charges extra on purchase.
+                </dd>
+              </div>
+
+              <div class="spec-row">
+                <dt>Lead time</dt>
+                <dd>
+                  From in-stock dispatch to 1–3 weeks, depending on
+                  customisation and order volume. Shipping is
+                  available across India from Puducherry.
+                </dd>
+              </div>
+            </dl>
+          </details>
+
         </div>
 
       </div>
@@ -217,7 +708,7 @@
 
     <!-- Project requirements -->
     <section
-      class="section section-muted"
+      class="section"
       aria-labelledby="requirements-title"
     >
       <div class="container">
@@ -233,7 +724,7 @@
 
           <p>
             Share your proposed stage arrangement and project
-            details when requesting a quotation.
+            details when you contact CGR.
           </p>
         </div>
 
@@ -245,9 +736,9 @@
             <h3>Layout & Dimensions</h3>
 
             <p>
-              Share the required stage length, width, height,
-              and layout. Include drawings or reference images
-              if you have them.
+              Share the required stage length, width, height, and
+              layout. Include drawings or reference images if you
+              have them.
             </p>
           </article>
 
@@ -257,8 +748,8 @@
             <h3>Components & Intended Use</h3>
 
             <p>
-              Describe how the stage will be used and identify
-              the deck, frame, support, access, or other
+              Describe how the stage will be used and identify the
+              deck, frame, support, stairs, guardrails, or other
               components you want to discuss.
             </p>
           </article>
@@ -269,107 +760,28 @@
             <h3>Purchase or Rental</h3>
 
             <p>
-              Confirm whether you need to buy or rent.
-              For rental enquiries, provide proposed dates,
-              duration, location, and setup requirements.
+              Confirm whether you need to buy or rent. For rental
+              enquiries, provide proposed dates, duration, location,
+              and setup requirements.
             </p>
           </article>
 
         </div>
 
         <p class="notice">
-          Demo configurations do not establish suitability for an event
-          or installation. Final dimensions, component inclusions,
-          load ratings, support arrangements, site requirements,
-          and availability must be confirmed before use.
+          Final dimensions, component inclusions, load ratings,
+          support arrangements, site requirements, charges, and
+          availability must be confirmed with CGR before use.
         </p>
 
       </div>
     </section>
 
-    <!-- Pricing notes -->
-    <section class="section" aria-labelledby="pricing-notes-title">
-      <div class="container about-grid">
-
-        <div>
-          <p class="eyebrow">Pricing & Rental Details</p>
-
-          <h2 id="pricing-notes-title">
-            Review what your stage selection includes.
-          </h2>
-        </div>
-
-        <div class="prose">
-          <p>
-            The purchase amount shown applies to the selected
-            demo variant and its displayed price unit.
-            Final deck, frame, support, and accessory inclusions
-            require confirmation.
-          </p>
-
-          <p>
-            Rental subtotals use the selected variant’s rate,
-            quantity, and number of billing periods.
-            Deposits, GST, delivery, installation, dismantling,
-            and collection charges are not included in that subtotal.
-          </p>
-
-          <p>
-            Adding an item to your basket does not place an order,
-            reserve stage equipment, or confirm rental dates.
-            Online checkout and payments are not enabled.
-          </p>
-
-          <a class="text-link" href="basket.html">
-            Review Your Basket
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Stage components 
+    <!-- Related categories -->
     <section
       class="section section-muted"
-      aria-labelledby="components-title"
+      aria-labelledby="related-title"
     >
-      <div class="container about-grid">
-
-        <div>
-          <p class="eyebrow">Individual Components</p>
-
-          <h2 id="components-title">
-            Looking for stage parts rather than a full set?
-          </h2>
-        </div>
-
-        <div class="prose">
-          <p>
-            The Custom Products catalogue includes stage clamps,
-            bottom bushes, column posts, and deck-frame products
-            from your product list.
-          </p>
-
-          <p>
-            These are separate purchase-only listings.
-            Confirm dimensions, compatibility, and included parts
-            before combining individual components into a system.
-          </p>
-
-          <a
-            class="button button-primary"
-            href="custom-products.html"
-          >
-            Browse Custom Products
-          </a>
-        </div>
-
-      </div>
-    </section>
--->
-    <!-- Related categories -->
-    <section class="section" aria-labelledby="related-title">
       <div class="container">
 
         <div class="section-heading">
@@ -398,15 +810,15 @@
 
             <div class="category-card-body">
               <div class="badge-group">
-                <span class="badge">Purchase</span>
+                <span class="badge">Sales</span>
                 <span class="badge badge-outline">Rental</span>
               </div>
 
               <h3>Aluminium Scaffolding</h3>
 
               <p>
-                Explore scaffolding configurations and compare
-                purchase amounts and rental details.
+                Explore aluminium mobile scaffolding towers and
+                contact CGR for sales and rental.
               </p>
 
               <a class="text-link" href="aluminium-scaffolding.html">
@@ -430,15 +842,15 @@
 
             <div class="category-card-body">
               <div class="badge-group">
-                <span class="badge">Purchase</span>
+                <span class="badge">Sales</span>
                 <span class="badge badge-outline">Rental</span>
               </div>
 
               <h3>Ringlock Scaffolding</h3>
 
               <p>
-                Browse ringlock system configurations and their
-                listed specifications and pricing options.
+                Browse ringlock scaffolding systems and contact CGR
+                for sales and rental.
               </p>
 
               <a class="text-link" href="ringlock-scaffolding.html">
@@ -448,37 +860,6 @@
             </div>
           </article>
 
-   <!--       <article class="category-card">
-            <div
-              class="category-visual category-visual-stage"
-              aria-hidden="true"
-            >
-              <span class="category-number">04</span>
-
-              <span class="visual-label">
-                Custom Products
-              </span>
-            </div>
-
-            <div class="category-card-body">
-              <div class="badge-group">
-                <span class="badge">Purchase Only</span>
-              </div>
-
-              <h3>Custom Products</h3>
-
-              <p>
-                Browse 44 products with image galleries,
-                variant selection, and purchase amounts.
-              </p>
-
-              <a class="text-link" href="custom-products.html">
-                Browse Custom Products
-                <span aria-hidden="true">→</span>
-              </a>
-            </div>
-          </article>
--->
         </div>
       </div>
     </section>
@@ -495,7 +876,7 @@
           <p class="eyebrow">Start a Conversation</p>
 
           <h2 id="quote-title">
-            Discuss your aluminium stage requirement.
+            Contact CGR to buy or rent.
           </h2>
 
           <p>
@@ -546,8 +927,7 @@
 
         <p>
           Explore aluminium scaffolding, stage systems,
-          ringlock scaffolding, custom products,
-          and project-specific fabrication.
+          ringlock scaffolding, and project-specific fabrication.
         </p>
       </div>
 
@@ -559,10 +939,6 @@
             <a href="../index.html#products">Our Products</a>
           </li>
 
- <!--         <li>
-            <a href="custom-products.html">Custom Products</a>
-          </li>
--->
           <li>
             <a href="fabrication.html">Fabrication Services</a>
           </li>
@@ -574,10 +950,6 @@
           <li>
             <a href="../index.html#how-it-works">How It Works</a>
           </li>
-
-          <li>
-            <a href="basket.html">Basket</a>
-          </li>
         </ul>
       </nav>
 
@@ -586,15 +958,11 @@
 
         <ul class="footer-links">
           <li>
-            <a href="tel:+919790222381">
-              +91 97902 22381
-            </a>
+            <a href="tel:+919790222381">+91 97902 22381</a>
           </li>
 
           <li>
-            <a href="mailto:sn@cgrfc.com">
-              sn@cgrfc.com
-            </a>
+            <a href="mailto:sn@cgrfc.com">sn@cgrfc.com</a>
           </li>
         </ul>
       </div>
